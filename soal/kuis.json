@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tes-kemampuan-dasar",
+    "title": "Tes Kemampuan Dasar — Seleksi S3 Matematika Desember 2026",
+    "files": [
+      "tkd-kalkulus.xml",
+      "tkd-logika.xml",
+      "tkd-statistika.xml"
+    ],
+    "mode": "ujian",
+    "opensAt": "2026-12-10T09:00:00+07:00",
+    "closesAt": "2026-12-10T10:00:00+07:00",
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLScOzVddTDzC5X0PrTTYi0lAp0DGPVkBAcvwGb1wpZwMOBrT9w/viewform",
+    "sandi": true
+  },
+  {
+    "id": "tes-bidang",
+    "title": "Tes Bidang — Seleksi S3 Matematika Desember 2026",
+    "file": "seleksi-s3.xml",
+    "mode": "ujian",
+    "opensAt": "2026-12-10T10:00:00+07:00",
+    "closesAt": "2026-12-10T12:00:00+07:00",
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeaEWE0xBqTUmACom05to9qm7q-yAwsdLPUHx3pGYsjgKsWuA/viewform",
+    "essayMode": "kertas",
+    "petunjuk": [
+      "Kerjakan soal dari 2 bidang; salah satunya harus bidang yang menaungi topik penelitian S3 Anda. Tuliskan kedua bidang tersebut di setiap lembar jawaban."
+    ],
+    "sandi": true
+  },
+  {
+    "id": "gladi",
+    "title": "GLADI — uji coba sistem (bukan ujian)",
+    "file": "gladi.xml",
+    "mode": "ujian",
+    "opensAt": "2026-12-09T16:00:00+07:00",
+    "closesAt": "2026-12-09T23:59:00+07:00",
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLScOzVddTDzC5X0PrTTYi0lAp0DGPVkBAcvwGb1wpZwMOBrT9w/viewform",
+    "essayMode": "kertas",
+    "petunjuk": [
+      "Ini hanya gladi untuk menguji sistem; nilainya tidak dihitung."
+    ],
+    "sandi": true
+  }
+]
