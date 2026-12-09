@@ -5,6 +5,7 @@ import type { AnswerSheet, Answer, Question, Quiz, QuizMeta } from "./types.ts";
 import { grade } from "./grade.ts";
 import { decryptJSON } from "./crypto.ts";
 import { LETTERS, optionOrder } from "./shuffle.ts";
+import { petunjukHtml } from "./petunjuk.ts";
 
 const app = document.getElementById("app")!;
 
@@ -95,6 +96,7 @@ async function showHome() {
   const label: Record<Phase, string> = { belum: "belum dibuka", buka: "sedang dibuka", tutup: "sudah ditutup" };
   app.replaceChildren(
     ...(list.some((q) => q.pratinjau) ? [h("p", { className: "pratinjau" }, "MODE PRATINJAU LOKAL — jadwal digeser, sandi: pratinjau")] : []),
+    h("a", { className: "petunjuk-card", href: "#/petunjuk" }, h("b", {}, "Petunjuk pengerjaan untuk peserta"), h("span", {}, "Jadwal, tautan Zoom, persiapan, dan cara mengunggah jawaban. Baca sebelum ujian →")),
     h("h1", {}, "Daftar Ujian"),
     h(
       "ul",
@@ -386,11 +388,19 @@ async function showQuiz(id: string) {
       ? [h("p", { className: "closed" }, "Ujian sudah ditutup. Jawaban tidak dapat diubah lagi, tetapi Anda masih dapat mengunduh lembar jawaban.")]
       : []),
     ...(hasAuto ? [h("div", { className: "peserta" }, nama, nim)] : []),
-    h("div", { className: "instructions" }, h("b", {}, "Petunjuk"), steps),
+    h("div", { className: "instructions" }, h("b", {}, "Petunjuk "), h("a", { href: "#/petunjuk" }, "(petunjuk lengkap)"), steps),
     body,
     actions,
     summary,
   );
+}
+
+// ---------- halaman petunjuk ----------
+async function showPetunjuk() {
+  const list = await getJSON<QuizMeta[]>("data/index.json");
+  const box = h("div", { className: "petunjuk" });
+  box.innerHTML = petunjukHtml(list);
+  app.replaceChildren(h("p", { className: "print-hide" }, h("a", { href: "#/" }, "← Daftar ujian")), box);
 }
 
 // ---------- router ----------
@@ -399,6 +409,7 @@ async function route() {
   const m = location.hash.match(/^#\/kuis\/([\w-]+)/);
   try {
     if (m) await showQuiz(m[1]);
+    else if (location.hash.startsWith("#/petunjuk")) await showPetunjuk();
     else await showHome();
     window.scrollTo(0, 0);
   } catch (e) {

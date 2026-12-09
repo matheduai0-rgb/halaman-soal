@@ -84,3 +84,33 @@ button:disabled { opacity: 0.6; cursor: default; }
 td.num { color: var(--muted); white-space: nowrap; }
 .pratinjau { background: #b3261e; color: #fff; font-weight: 700; padding: 0.4rem 0.8rem; border-radius: 6px; }
 .qtext img, .option img, table.matching img { max-width: 100%; height: auto; }
+
+/* --- petunjuk peserta --- */
+.topbar { display: flex; justify-content: space-between; align-items: center; }
+.topbar a.nav { font-weight: 400; font-size: 0.9rem; }
+.petunjuk-card { display: block; background: #eef3fb; border: 1px solid #cfdcf2; border-radius: 8px; padding: 0.8rem 1rem; margin: 0.5rem 0 1rem; text-decoration: none; color: var(--fg); }
+.petunjuk-card b { display: block; color: var(--accent); }
+.petunjuk-card span { font-size: 0.9rem; color: var(--muted); }
+.petunjuk .lead { color: var(--muted); margin-top: -0.6rem; }
+.petunjuk h2 { font-size: 1.15rem; margin-top: 1.8rem; border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
+.petunjuk li { margin: 0.35rem 0; }
+.petunjuk table { border-collapse: collapse; margin: 0.5rem 0; background: #fff; }
+.petunjuk th, .petunjuk td { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+.petunjuk th { background: var(--bg); }
+.petunjuk table.jadwal td:first-child { white-space: nowrap; font-weight: 600; }
+.zoom { background: #fff; border: 1px solid var(--line); border-left: 4px solid #2d8cff; border-radius: 6px; padding: 0.6rem 0.9rem; word-break: break-all; }
+.poses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0.7rem 0 0.3rem; }
+.pose { margin: 0; }
+.pose svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.pose figcaption { font-size: 0.85rem; margin-top: 0.3rem; display: flex; gap: 0.4rem; align-items: flex-start; }
+.pose .mark { flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.pose.ok .mark { background: #2e9e4f; }
+.pose.bad .mark { background: #d93025; }
+@media (max-width: 560px) { .poses { grid-template-columns: 1fr; max-width: 320px; } }
+@media print {
+  .topbar, .print-hide { display: none !important; }
+  body, :root { background: #fff; }
+  main { max-width: none; padding: 0; }
+  .petunjuk h2 { break-after: avoid; }
+  .poses, table { break-inside: avoid; }
+}
